@@ -7,7 +7,10 @@
     "winMessage": "You did it!",
     "winSubtext": "You used every selector!",
     "help": "Help",
-    "levelOf": "Level {n} of {total}"
+    "levelOf": "Level {n} of {total}",
+    "theoryLabel": "THEORY",
+    "taskLabel": "TASK",
+    "markupLabel": "MARKUP"
   },
   "levels": [
     {

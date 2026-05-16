@@ -2,12 +2,15 @@
   "ui": {
     "title": "CSS Diner",
     "enterSelector": "Введите CSS-селектор",
-    "enterButton": "Ввод",
+    "enterButton": "Проверить",
     "resetProgress": "Сбросить прогресс",
     "winMessage": "Вы справились!",
     "winSubtext": "Вы использовали все селекторы!",
     "help": "Помощь",
-    "levelOf": "Уровень {n} из {total}"
+    "levelOf": "Уровень {n} из {total}",
+    "theoryLabel": "ТЕОРИЯ",
+    "taskLabel": "ЗАДАНИЕ",
+    "markupLabel": "РАЗМЕТКА"
   },
   "levels": [
     {

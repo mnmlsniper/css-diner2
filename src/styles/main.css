@@ -1,102 +1,361 @@
-/* ===== Reset & Base ===== */
+/* ═══════════════════════════════════════════════════════════════
+   CSS DINER — Main Stylesheet
+   Two themes: light (default, :root) / dark ([data-theme="dark"])
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Design tokens — light theme ─────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg-canvas:  #ffffff;
+  --bg-overlay: #f6f8fa;
+  --bg-inset:   #eaeef2;
+
+  /* Cards */
+  --card-bg:     #ffffff;
+  --card-border: rgba(0, 0, 0, 0.08);
+
+  /* Text hierarchy */
+  --text-primary:   #111827;  /* tasks, headings */
+  --text-secondary: #374151;  /* body copy — theory text */
+  --text-tertiary:  #6b7280;  /* labels, hints, nav, secondary UI */
+  --text-muted:     #a8b1bc;  /* placeholders, inactive items */
+  --text-on-accent: #ffffff;
+
+  /* Borders */
+  --border-default: #d0d7de;
+  --border-subtle:  #eaeef2;
+
+  /* Accent */
+  --accent:      #0969da;
+  --accent-hover:#0860ca;
+  --accent-link: #0969da;
+
+  /* Semantic */
+  --color-success: #1a7f37;
+  --color-error:   #cf222e;
+  --color-win:     #b45309;
+
+  /* Code & syntax */
+  --syntax-color: #3b82f6;   /* selector syntax, editor text, tooltip */
+  --code-bg:      #f3f4f6;   /* code badge background (inside card) */
+  --tag-color:    #d97706;   /* <tag> elements + selector examples */
+  --markup-str:   #16a34a;   /* attribute string values in markup viewer */
+
+  --editor-placeholder: #a8b1bc;
+
+  /* Sidebar */
+  --sidebar-bg: #f0f2f4;
+
+  /* Motion */
+  --transition-speed: 200ms;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+/* ── Design tokens — dark theme ──────────────────────────────── */
+[data-theme="dark"] {
+  --bg-canvas:  #0d1117;
+  --bg-overlay: #161b22;
+  --bg-inset:   #21262d;
+
+  /* Cards are elevated above the canvas */
+  --card-bg:     #1e293b;
+  --card-border: rgba(255, 255, 255, 0.08);
+
+  --text-primary:   #ffffff;
+  --text-secondary: #cbd5e1;
+  --text-tertiary:  #94a3b8;
+  --text-muted:     #3d444d;
+  --text-on-accent: #ffffff;
+
+  --border-default: #30363d;
+  --border-subtle:  #21262d;
+
+  --accent:      #1f6feb;
+  --accent-hover:#388bfd;
+  --accent-link: #58a6ff;
+
+  --color-success: #3fb950;
+  --color-error:   #f85149;
+  --color-win:     #f0b429;
+
+  --syntax-color: #7fdbff;
+  /* code-bg darker than card-bg so badges look recessed inside cards */
+  --code-bg:      #0f172a;
+  --tag-color:    #fbbf24;
+  --markup-str:   #4ade80;
+
+  --editor-placeholder: #3d444d;
+
+  --sidebar-bg: #0a0d14;
+}
+
+/* CSS-only dark fallback before the anti-FOUC script fires */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-canvas:  #0d1117;
+    --bg-overlay: #161b22;
+    --bg-inset:   #21262d;
+    --card-bg:     #1e293b;
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-primary:   #ffffff;
+    --text-secondary: #cbd5e1;
+    --text-tertiary:  #94a3b8;
+    --text-muted:     #3d444d;
+    --text-on-accent: #ffffff;
+    --border-default: #30363d;
+    --border-subtle:  #21262d;
+    --accent:      #1f6feb;
+    --accent-hover:#388bfd;
+    --accent-link: #58a6ff;
+    --color-success: #3fb950;
+    --color-error:   #f85149;
+    --color-win:     #f0b429;
+    --syntax-color: #7fdbff;
+    --code-bg:      #0f172a;
+    --tag-color:    #fbbf24;
+    --markup-str:   #4ade80;
+    --editor-placeholder: #3d444d;
+    --sidebar-bg: #0a0d14;
+  }
+}
+
+/* ── Reset ───────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: 'Helvetica Neue', Arial, sans-serif;
-  background: #1a1a2e;
-  color: #eee;
-  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+  transition:
+    background-color var(--transition-speed) ease,
+    color            var(--transition-speed) ease;
 }
 
-#app {
-  display: flex;
-  min-height: 100vh;
-}
+#app { height: 100vh; display: flex; }
 
-/* ===== Layout ===== */
-.app {
-  display: flex;
-  width: 100%;
-  min-height: 100vh;
-}
+/* ── Root layout ─────────────────────────────────────────────── */
+.app { display: flex; width: 100%; height: 100vh; overflow: hidden; }
 
-.left-col {
+.main-col {
   flex: 1;
-  padding: 20px 30px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  height: 100vh;
+  overflow: hidden;
 }
 
-.right-col {
-  width: 240px;
-  background: #0d0d1f;
-  display: flex;
-  flex-direction: column;
-  border-left: 1px solid #333;
-}
-
-/* ===== Level Header ===== */
+/* ── ① Navigation bar ────────────────────────────────────────── */
 .level-header {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 20px;
+  background: var(--bg-overlay);
+  border-bottom: 1px solid var(--border-default);
+  transition:
+    background-color var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease;
 }
 
-.level-nav {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+.level-nav { display: flex; align-items: center; gap: 10px; }
 
 .level-nav button {
-  background: #333;
-  border: none;
-  color: #fff;
-  width: 32px;
-  height: 32px;
-  border-radius: 4px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-default);
+  color: var(--text-tertiary);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  font-size: 16px;
+  font-size: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition:
+    background-color var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease,
+    color            var(--transition-speed) ease;
 }
-
-.level-nav button:hover:not(:disabled) { background: #555; }
-.level-nav button:disabled { opacity: 0.3; cursor: default; }
+.level-nav button:hover { background: var(--border-default); color: var(--text-primary); }
 
 .level-text {
   font-size: 14px;
-  color: #aaa;
-  padding: 0 4px;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color var(--transition-speed) ease;
 }
 
-/* ===== Order / Task ===== */
-.order {
-  font-size: 24px;
-  font-weight: 700;
-  color: #fff;
-  text-align: center;
-  padding: 10px 0;
+.header-actions { display: flex; align-items: center; gap: 8px; }
+
+/* Locale switcher */
+.locale-switcher {
+  display: flex;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition:
+    background-color var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease;
+}
+.locale-switcher button {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition:
+    background-color var(--transition-speed) ease,
+    color            var(--transition-speed) ease;
+}
+.locale-switcher button.active  { background: var(--accent); color: var(--text-on-accent); }
+.locale-switcher button:not(.active):hover { color: var(--text-primary); }
+
+/* Theme toggle */
+.theme-toggle {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-default);
+  color: var(--text-tertiary);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease,
+    color            var(--transition-speed) ease;
+}
+.theme-toggle:hover { background: var(--border-default); color: var(--text-primary); }
+
+.reset-progress {
+  background: none;
+  border: 1px solid var(--border-default);
+  color: var(--text-tertiary);
+  padding: 4px 12px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 12px;
+  transition:
+    border-color var(--transition-speed) ease,
+    color        var(--transition-speed) ease;
+}
+.reset-progress:hover { border-color: var(--color-error); color: var(--color-error); }
+
+/* ── ② Two-column top: preview + markup ─────────────────────── */
+.level-top {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 130px;
+  max-height: 200px;
+  border-bottom: 1px solid var(--border-default);
+  transition: border-color var(--transition-speed) ease;
 }
 
-/* ===== Game Board ===== */
+.preview-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-right: 1px solid var(--border-default);
+  transition: border-color var(--transition-speed) ease;
+}
+
+/* ── Game board ───────────────────────────────────────────────── */
 .table {
-  background: #16213e;
-  border: 2px solid #333;
-  border-radius: 8px;
-  min-height: 160px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  padding: 20px;
-  gap: 12px;
-  position: relative;
+  gap: 10px;
+  padding: 14px 24px;
+  background: var(--bg-canvas);
+  transition: background-color var(--transition-speed) ease;
 }
 
-/* ===== Custom food elements ===== */
+/* Standalone .table (win-screen) keeps its own bottom border */
+.table.win-screen {
+  flex-shrink: 0;
+  min-height: 110px;
+  border-bottom: 1px solid var(--border-default);
+  transition:
+    background-color var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease;
+}
+
+/* Inside preview card: fill the cell, no individual border */
+.preview-card .table {
+  width: 100%;
+  height: 100%;
+  min-height: unset;
+  max-height: unset;
+}
+
+/* ── Markup viewer ───────────────────────────────────────────── */
+.markup-card {
+  background: var(--code-bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: background-color var(--transition-speed) ease;
+}
+
+.markup-card__header {
+  flex-shrink: 0;
+  padding: 8px 12px 0;
+}
+
+.markup-pre {
+  flex: 1;
+  margin: 0;
+  padding: 4px 12px 10px;
+  font-family: 'SFMono-Regular', Consolas, 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.75;
+  white-space: pre;
+  color: var(--text-muted);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-default) transparent;
+}
+
+/* Syntax token classes */
+.mw-br   { color: var(--text-tertiary); }
+.mw-tag  { color: var(--tag-color); }
+.mw-attr { color: var(--syntax-color); }
+.mw-str  { color: var(--markup-str); }
+
+/* Hoverable tag spans */
+.mw-el, .mw-cl { cursor: default; }
+
+/* Hovered by board cross-link */
+.mw-el--hovered,
+.mw-cl--hovered { background: rgba(59, 130, 246, 0.13); border-radius: 2px; outline: 1px solid rgba(59, 130, 246, 0.4); }
+.mw-el--hovered .mw-tag { color: var(--syntax-color); font-weight: 700; }
+[data-theme="dark"] .mw-el--hovered,
+[data-theme="dark"] .mw-cl--hovered { background: rgba(127, 219, 255, 0.1); outline-color: rgba(127, 219, 255, 0.35); }
+
+/* Target element — amber highlight on the open/self-closing tag */
+.mw-el--target { background: rgba(240, 180, 41, 0.14); border-radius: 2px; outline: 1px solid rgba(240, 180, 41, 0.35); }
+.mw-el--target .mw-tag { color: #f0b429; font-weight: 700; }
+
+/* Food elements */
 .table plate,
 .table bento,
 .table apple,
@@ -105,14 +364,26 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 60px;
-  min-height: 60px;
-  border-radius: 6px;
-  background: #2a2a4a;
-  border: 2px solid #444;
-  position: relative;
-  cursor: default;
-  font-size: 28px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-overlay);
+  border: 1.5px solid var(--border-default);
+  font-size: 20px;
+  flex-shrink: 0;
+  transition:
+    background-color var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease;
+}
+
+/* Nested elements */
+.table plate plate, .table plate bento,
+.table bento apple, .table bento orange, .table bento pickle,
+.table plate apple, .table plate orange, .table plate pickle {
+  min-width: 30px;
+  min-height: 30px;
+  font-size: 14px;
+  border-width: 1px;
 }
 
 .table plate::before  { content: '🍽️'; }
@@ -121,250 +392,284 @@ body {
 .table orange::before { content: '🍊'; }
 .table pickle::before { content: '🥒'; }
 
-.table plate.small::before,
-.table bento.small::before,
-.table apple.small::before,
-.table orange.small::before,
-.table pickle.small::before { font-size: 18px; }
+/* Board element highlight from markup hover (cross-link) */
+.table .enhance {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
-/* ===== Strobe animation ===== */
+/* Strobe — amber hardcoded; works on both themes */
 @keyframes strobe {
-  0%   { box-shadow: 0 0 8px 2px rgba(255, 220, 80, 0.4); border-color: #fdc; }
-  50%  { box-shadow: 0 0 20px 6px rgba(255, 220, 80, 0.9); border-color: #ffa; }
-  100% { box-shadow: 0 0 8px 2px rgba(255, 220, 80, 0.4); border-color: #fdc; }
+  0%, 100% { border-color: #f0b429; box-shadow: 0 0 8px 2px rgba(240,180,41,.4); }
+  50%       { border-color: #fde68a; box-shadow: 0 0 18px 5px rgba(240,180,41,.75); }
 }
+.table .strobe { animation: strobe 0.9s ease-in-out infinite; }
 
-.table .strobe {
-  animation: strobe 0.8s ease-in-out infinite;
-  border-color: #fdc;
-}
-
-/* ===== Shake animation ===== */
+/* Shake */
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
-  15%       { transform: translateX(-8px); }
-  30%       { transform: translateX(8px); }
-  45%       { transform: translateX(-6px); }
-  60%       { transform: translateX(6px); }
-  75%       { transform: translateX(-3px); }
-  90%       { transform: translateX(3px); }
+  15%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  65%       { transform: translateX(-4px); }
+  85%       { transform: translateX(3px); }
 }
+.editor.shake { animation: shake 0.4s ease forwards; }
+.table .shake { animation: shake 0.4s ease forwards; }
 
-.editor.shake {
-  animation: shake 0.5s ease forwards;
-}
+/* Win screen */
+.win-screen { flex-direction: column; gap: 8px; }
+.win-title  { font-size: 34px; font-weight: 800; color: var(--color-win); }
+.win-sub    { font-size: 15px; color: var(--text-tertiary); }
 
-.table .shake {
-  animation: shake 0.5s ease forwards;
-}
-
-/* ===== Win screen ===== */
-.win-screen {
+/* ── ③ Lesson panel — single scrollable column ───────────────── */
+.lesson-panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
   flex-direction: column;
   gap: 12px;
+  padding: 16px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-default) transparent;
 }
 
-.win-screen h1 {
-  font-size: 36px;
-  color: #ffd700;
+@media (max-width: 768px) {
+  .lesson-panel { padding: 12px 16px; }
 }
 
-.win-screen p {
-  font-size: 18px;
-  color: #aaa;
+/* ── Cards ───────────────────────────────────────────────────── */
+.lesson-card {
+  background: var(--card-bg);
+  border: 0.5px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition:
+    background-color var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease;
 }
 
-/* ===== Editor ===== */
-.editor {
-  background: #0d1117;
-  border: 2px solid #444;
-  border-radius: 6px;
-  padding: 4px 8px;
-}
-
-.css-editor {
+/* Card header: "📖 THEORY · Type Selector" */
+.lesson-card__header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-.editor input {
-  flex: 1;
-  background: transparent;
-  border: none;
-  outline: none;
-  color: #7fdbff;
-  font-size: 18px;
-  font-family: 'Courier New', monospace;
-  padding: 8px 0;
-}
-
-.editor input::placeholder { color: #555; }
-
-.enter-button {
-  background: #2a5298;
-  border: none;
-  color: #fff;
-  padding: 6px 14px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.enter-button:hover { background: #3a62a8; }
-
-/* ===== Help box ===== */
-.help-box {
-  background: #0d1117;
-  border: 1px solid #333;
-  border-radius: 6px;
-  padding: 16px;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.help-box .syntax {
-  font-family: monospace;
-  font-size: 20px;
-  color: #7fdbff;
-  margin-bottom: 8px;
-}
-
-.help-box h2 { font-size: 16px; color: #fff; margin-bottom: 4px; }
-.help-box h3 { font-size: 13px; color: #888; margin-bottom: 8px; }
-.help-box p  { color: #bbb; margin-bottom: 8px; }
-
-.help-box ul { padding-left: 20px; color: #bbb; }
-.help-box li { margin: 4px 0; }
-
-/* ===== Tooltip / Helper ===== */
-.helper {
-  position: fixed;
-  background: #111;
-  border: 1px solid #555;
-  color: #7fdbff;
-  font-family: monospace;
-  font-size: 13px;
-  padding: 4px 8px;
-  border-radius: 4px;
-  pointer-events: none;
+.lesson-card__label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+  transition: color var(--transition-speed) ease;
   white-space: nowrap;
-  z-index: 100;
-  display: none;
 }
 
-.helper.visible { display: block; }
-
-/* ===== Sidebar ===== */
-.levels {
-  flex: 1;
-  overflow-y: auto;
-  padding: 8px 0;
+.lesson-card__sep {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 1;
 }
 
-.levels a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  color: #888;
-  text-decoration: none;
+.lesson-card__title {
   font-size: 13px;
-  border-left: 3px solid transparent;
-  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color var(--transition-speed) ease;
 }
 
-.levels a:hover { color: #fff; background: #1a1a2e; }
-
-.levels a.selected {
-  color: #fff;
-  border-left-color: #7fdbff;
-  background: #16213e;
+/* Task card: inline row with flex-wrap for long text */
+.lesson-card--task {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 12px 20px;
 }
 
-.levels a.completed { color: #4caf50; }
-.levels a.completed::after { content: ' ✓'; }
-
-.level-num {
-  width: 20px;
-  text-align: right;
-  flex-shrink: 0;
-  color: #555;
+/* .order — kept for Playwright test compatibility (.order textContent checks) */
+.order {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.4;
+  transition: color var(--transition-speed) ease;
 }
 
-.levels a.selected .level-num,
-.levels a.completed .level-num { color: inherit; }
-
-.level-name {
+/* Syntax badge — monospace, recessed code style */
+.syntax {
+  display: inline-block;
+  background: var(--code-bg);
+  color: var(--syntax-color);
+  font-family: 'SFMono-Regular', Consolas, 'Courier New', monospace;
+  font-size: 18px;
+  padding: 4px 10px;
+  border-radius: var(--radius-md);
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition:
+    background-color var(--transition-speed) ease,
+    color            var(--transition-speed) ease;
 }
 
-.sidebar-footer {
-  padding: 12px;
-  border-top: 1px solid #333;
+/* Theory body text */
+.help-text {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  transition: color var(--transition-speed) ease;
+}
+
+/* Inline code: <strong> tags inside help text */
+.help-text strong {
+  font-family: 'SFMono-Regular', Consolas, 'Courier New', monospace;
+  font-weight: 600;
+  font-size: 0.92em;
+  background: var(--code-bg);
+  padding: 1px 4px;
+  border-radius: 3px;
+  transition: background-color var(--transition-speed) ease;
+}
+
+/* Examples list */
+.examples {
+  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.reset-progress {
-  background: #3a1a1a;
-  border: 1px solid #633;
-  color: #f88;
-  padding: 6px 12px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 13px;
-  width: 100%;
-}
-
-.reset-progress:hover { background: #4a2020; }
-
-.locale-switcher {
-  display: flex;
   gap: 4px;
 }
 
-.locale-switcher button {
+.examples li {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  line-height: 1.6;
+  padding: 3px 8px;
+  border-left: 2px solid var(--border-subtle);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  transition:
+    color        var(--transition-speed) ease,
+    border-color var(--transition-speed) ease;
+}
+
+/* Selector inside examples highlighted amber (same family as <tag> colour) */
+.examples li strong {
+  font-family: 'SFMono-Regular', Consolas, 'Courier New', monospace;
+  font-weight: 600;
+  color: var(--tag-color);
+  transition: color var(--transition-speed) ease;
+}
+
+/* ── Editor (answer input) ───────────────────────────────────── */
+.editor {
+  flex-shrink: 0;
+  background: var(--card-bg);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 0 12px;
+  transition:
+    background-color var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease;
+}
+.css-editor { display: flex; align-items: center; gap: 8px; }
+
+.editor input {
   flex: 1;
-  background: #222;
-  border: 1px solid #444;
-  color: #888;
-  padding: 4px;
-  border-radius: 4px;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--syntax-color);
+  font-size: 18px;
+  font-family: 'SFMono-Regular', Consolas, 'Courier New', monospace;
+  padding: 12px 4px;
+  transition: color var(--transition-speed) ease;
+}
+.editor input::placeholder { color: var(--editor-placeholder); }
+
+.enter-button {
+  flex-shrink: 0;
+  background: var(--accent);
+  border: none;
+  color: var(--text-on-accent);
+  padding: 6px 16px;
+  border-radius: var(--radius-md);
   cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color var(--transition-speed) ease;
+}
+.enter-button:hover { background: var(--accent-hover); }
+
+/* ── Tooltip — floats above cursor ───────────────────────────── */
+.helper {
+  position: fixed;
+  pointer-events: none;
+  z-index: 200;
+  transform: translate(-50%, -100%);
+  background: var(--bg-overlay);
+  border: 1px solid var(--accent-hover);
+  color: var(--syntax-color);
+  font-family: 'SFMono-Regular', Consolas, monospace;
   font-size: 12px;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    opacity          0.1s ease,
+    background-color var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease,
+    color            var(--transition-speed) ease;
 }
+.helper.visible { opacity: 1; }
 
-.locale-switcher button.active {
-  background: #2a5298;
-  color: #fff;
-  border-color: #3a62a8;
+/* ── Narrow level strip (sidebar — required by tests) ────────── */
+.right-col {
+  width: 38px;
+  background: var(--sidebar-bg);
+  border-left: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  overflow: hidden;
+  transition:
+    background-color var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease;
 }
+.levels {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.levels::-webkit-scrollbar { display: none; }
+.levels a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  flex-shrink: 0;
+  font-size: 9px;
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color            var(--transition-speed) ease,
+    background-color var(--transition-speed) ease;
+}
+.levels a:hover     { color: var(--text-tertiary); background: var(--bg-overlay); }
+.levels a.selected  { color: var(--accent-link);   background: var(--bg-overlay); }
+.levels a.completed { color: var(--color-success); }
 
-/* ===== Nested board elements ===== */
-.table plate plate,
-.table plate bento,
-.table bento apple,
-.table bento orange,
-.table bento pickle,
-.table plate apple,
-.table plate orange,
-.table plate pickle {
-  min-width: 40px;
-  min-height: 40px;
-  font-size: 20px;
-  border: 1px solid #555;
-}
-
-/* ===== tag pseudo-element (used in help text) ===== */
-tag {
-  display: inline;
-  color: #ffc66d;
-  font-family: monospace;
-  font-size: 0.95em;
-}
+/* ── <tag> pseudo-element used in help text ──────────────────── */
+tag { display: inline; color: var(--tag-color); font-family: monospace; }
 tag::before { content: '<'; }
 tag::after  { content: '>'; }

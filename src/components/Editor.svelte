@@ -1,7 +1,15 @@
 <script>
-  let { placeholder, enterLabel, shake, onsubmit } = $props()
+  let { placeholder, enterLabel, shake, resetKey = 0, onsubmit } = $props()
 
   let value = $state('')
+  let inputEl = $state(null)
+
+  // Clear input and re-focus when level changes (resetKey increments).
+  // Also runs on mount (resetKey = 0) to autofocus the field initially.
+  $effect(() => {
+    if (resetKey) value = ''
+    inputEl?.focus()
+  })
 
   function submit() {
     onsubmit(value)
@@ -17,6 +25,7 @@
     <input
       type="text"
       bind:value
+      bind:this={inputEl}
       {placeholder}
       onkeydown={handleKeydown}
       autocomplete="off"

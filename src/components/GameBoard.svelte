@@ -1,14 +1,16 @@
 <script>
-  let { markup, selector, boardEl = $bindable(null) } = $props()
+  let { markup, selector, boardEl = $bindable(null), hoveredIndex = -1, onhover } = $props()
 
   let tableEl = $state(null)
   let tooltipText = $state('')
   let tooltipVisible = $state(false)
   let tooltipX = $state(0)
   let tooltipY = $state(0)
+  let locallyHovered = $state(false)
 
-  // jQuery's rxhtmlTag regex — converts <plate/> to <plate></plate>
-  // so the browser doesn't nest elements (matches original jQuery behavior)
+  // jQuery's rxhtmlTag: converts <plate/> → <plate></plate>
+  // Without this, browsers nest unknown self-closing elements instead of making them siblings,
+  // breaking selectors like `plate + apple` and `:nth-child(3)`.
   const rxhtmlTag = /(<([\w:]+)[^>]*)\/>/gi
   function processMarkup(raw) {
     return raw.replace(rxhtmlTag, (_, front, tag) => `${front}></${tag}>`)
@@ -16,32 +18,44 @@
 
   let processedMarkup = $derived(processMarkup(markup))
 
-  // Apply strobe after 200ms when markup or selector changes (matches original timing)
+  // Apply strobe 200ms after markup/selector change (matches original jQuery timing)
   $effect(() => {
-    // Track reactive dependencies
     const _markup = processedMarkup
     const _selector = selector
-
     if (!tableEl) return
 
-    // Clear previous strobe
     tableEl.querySelectorAll('.strobe').forEach(el => el.classList.remove('strobe'))
 
     const timer = setTimeout(() => {
       if (!tableEl) return
       try {
         tableEl.querySelectorAll(_selector).forEach(el => el.classList.add('strobe'))
-      } catch {
-        // invalid selector — no strobe
-      }
+      } catch { /* invalid selector — no strobe */ }
     }, 200)
 
     return () => clearTimeout(timer)
   })
 
-  // Expose the inner table element for parent to use in validation
+  $effect(() => { boardEl = tableEl })
+
+  // Highlight board element when markup is hovered (cross-link from MarkupViewer)
   $effect(() => {
-    boardEl = tableEl
+    if (!tableEl) return
+    tableEl.querySelectorAll('.enhance').forEach(el => el.classList.remove('enhance'))
+
+    if (hoveredIndex >= 0 && !locallyHovered) {
+      const el = [...tableEl.querySelectorAll('*')][hoveredIndex]
+      if (el) {
+        el.classList.add('enhance')
+        const rect = el.getBoundingClientRect()
+        tooltipX = rect.left + rect.width / 2
+        tooltipY = rect.top
+        tooltipText = getElementHtml(el)
+        tooltipVisible = true
+      }
+    } else if (!locallyHovered) {
+      tooltipVisible = false
+    }
   })
 
   function getElementHtml(el) {
@@ -56,12 +70,23 @@
   function handleMouseover(e) {
     const target = e.target
     if (!tableEl || target === tableEl) return
+    locallyHovered = true
     tooltipText = getElementHtml(target)
     tooltipVisible = true
+    const idx = [...tableEl.querySelectorAll('*')].indexOf(target)
+    onhover?.(idx)
+  }
+
+  // Track cursor on every move so tooltip stays glued to the pointer
+  function handleMousemove(e) {
+    tooltipX = e.clientX
+    tooltipY = e.clientY
   }
 
   function handleMouseleave() {
+    locallyHovered = false
     tooltipVisible = false
+    onhover?.(-1)
   }
 </script>
 
@@ -70,11 +95,20 @@
   class="table"
   bind:this={tableEl}
   onmouseover={handleMouseover}
+  onmousemove={handleMousemove}
   onmouseleave={handleMouseleave}
 >
   {@html processedMarkup}
 </div>
 
-<div class="helper" class:visible={tooltipVisible}>
+<!--
+  position:fixed + transform:translate(-50%, -100%) centres the tooltip above the cursor.
+  Coordinates come from clientX/Y so the tooltip stays attached as the cursor moves.
+-->
+<div
+  class="helper"
+  class:visible={tooltipVisible}
+  style="left:{tooltipX}px; top:{tooltipY - 10}px"
+>
   {@html tooltipText}
 </div>
