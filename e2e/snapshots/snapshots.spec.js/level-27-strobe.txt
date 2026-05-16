@@ -1,0 +1,3 @@
+<apple for="Ethan" class=""></apple>
+<plate for="Alice" class=""><pickle></pickle></plate>
+<bento for="Clara" class=""><orange></orange></bento>

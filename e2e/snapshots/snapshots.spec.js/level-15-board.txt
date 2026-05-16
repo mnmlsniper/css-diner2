@@ -1,0 +1,1 @@
+<bento></bento> <plate></plate> <plate> <orange class="strobe"></orange> <orange></orange> <orange></orange> </plate> <pickle class="small"></pickle>

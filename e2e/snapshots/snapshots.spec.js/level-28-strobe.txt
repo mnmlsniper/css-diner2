@@ -1,0 +1,2 @@
+<plate for="Sarah" class=""><pickle></pickle></plate>
+<plate for="Luke" class=""><apple></apple></plate>

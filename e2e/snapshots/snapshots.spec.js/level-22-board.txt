@@ -1,0 +1,1 @@
+<plate></plate> <plate> <pickle class="small"></pickle> </plate> <plate class="strobe"> <apple class="small"></apple> </plate> <plate></plate> <plate class="strobe"> <apple></apple> </plate> <plate></plate>

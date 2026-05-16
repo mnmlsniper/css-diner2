@@ -1,0 +1,1 @@
+<plate></plate> <plate class="strobe"></plate> <plate></plate> <plate class="strobe"></plate> <plate id="fancy"></plate> <plate class="strobe"></plate>

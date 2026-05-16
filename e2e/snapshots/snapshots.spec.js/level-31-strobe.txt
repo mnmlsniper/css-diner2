@@ -1,0 +1,2 @@
+<bento for="Hayato" class=""><pickle></pickle></bento>
+<plate for="Minato" class=""><orange></orange></plate>

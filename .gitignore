@@ -1,0 +1,10 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+
+# Скриншоты зависят от платформы — не коммитим в CI
+# DOM-снапшоты (.txt) коммитим — они платформонезависимы
+e2e/**/*.png-snapshots/
+e2e/snapshots/**/*.png
+.DS_Store

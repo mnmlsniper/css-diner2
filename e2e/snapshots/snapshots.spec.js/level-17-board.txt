@@ -1,0 +1,1 @@
+<plate id="fancy"> <apple class="small strobe"></apple> </plate> <plate></plate> <plate> <orange class="small"></orange> <orange> </orange></plate> <pickle class="small strobe"></pickle>

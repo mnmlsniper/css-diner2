@@ -1,0 +1,2 @@
+<apple class="small"></apple>
+<pickle class="small"></pickle>

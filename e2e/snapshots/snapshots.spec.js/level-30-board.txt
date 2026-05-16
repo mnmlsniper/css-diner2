@@ -1,0 +1,1 @@
+<plate for="Sam" class="strobe"><pickle></pickle></plate> <bento for="Sarah" class="strobe"><apple class="small"></apple></bento> <bento for="Mary"><orange></orange></bento>

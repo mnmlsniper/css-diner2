@@ -1,0 +1,11 @@
+<apple class=""></apple>
+<plate class="">
+      <orange class="small strobe"></orange>
+    </plate>
+<orange class="small"></orange>
+<bento class=""></bento>
+<bento class="">
+      <orange class="strobe"></orange>
+    </bento>
+<orange class=""></orange>
+<plate id="fancy" class=""></plate>

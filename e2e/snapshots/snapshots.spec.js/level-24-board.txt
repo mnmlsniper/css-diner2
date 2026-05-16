@@ -1,0 +1,1 @@
+<orange class="small"></orange> <orange class="small strobe"></orange> <pickle></pickle> <pickle></pickle> <apple class="small"></apple> <apple class="small strobe"></apple>

@@ -1,0 +1,3 @@
+<orange class="small"></orange>
+<pickle class=""></pickle>
+<apple class=""></apple>

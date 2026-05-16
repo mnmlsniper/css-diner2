@@ -1,0 +1,6 @@
+<plate class="">
+      <apple class="small"></apple>
+    </plate>
+<plate class="">
+      <apple></apple>
+    </plate>

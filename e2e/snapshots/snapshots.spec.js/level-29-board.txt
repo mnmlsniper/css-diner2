@@ -1,0 +1,1 @@
+<apple for="Alexei"></apple> <bento for="Albina"><apple></apple></bento> <bento for="Vitaly" class="strobe"><orange></orange></bento> <pickle></pickle>

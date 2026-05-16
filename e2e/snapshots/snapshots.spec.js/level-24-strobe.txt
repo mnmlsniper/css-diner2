@@ -1,0 +1,2 @@
+<orange class="small"></orange>
+<apple class="small"></apple>

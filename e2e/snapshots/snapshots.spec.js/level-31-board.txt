@@ -1,0 +1,1 @@
+<apple class="small"></apple> <bento for="Hayato" class="strobe"><pickle></pickle></bento> <apple for="Ryota"></apple> <plate for="Minato" class="strobe"><orange></orange></plate> <pickle class="small"></pickle>
