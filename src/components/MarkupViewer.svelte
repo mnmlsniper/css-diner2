@@ -19,22 +19,22 @@
       allEls.map((el, i) => (targetSet.has(el) ? i : -1)).filter(i => i >= 0)
     )
 
-    // Tokenize over the original markup string
+    // Tokenize: skip raw whitespace, generate normalized indentation from stack depth.
+    // depth formula: open tags → stack.length + 1 (before push); close tags → stack.length.
+    // The +1 accounts for the <div class="table"> wrapper added at the end.
     let html = ''
     let i = 0
     let elementIndex = 0
-    const stack = [] // open-element indices for close-tag pairing
+    const stack = []
 
     while (i < raw.length) {
+      // Skip all raw whitespace — indentation is generated below
       if (raw[i] !== '<') {
-        const start = i
         while (i < raw.length && raw[i] !== '<') i++
-        html += raw.slice(start, i)
         continue
       }
 
-      i++ // skip '<'
-
+      i++
       const isClose = raw[i] === '/'
       if (isClose) i++
 
@@ -51,7 +51,7 @@
         if (raw[i] === '/' && raw[i + 1] === '>') {
           isSelfClosing = true
           inner += '<span class="mw-br">/</span>'
-          i++ // land on '>'
+          i++
         } else if (raw[i] === '"') {
           let val = '"'
           i++
@@ -72,7 +72,11 @@
       }
 
       inner += '<span class="mw-br">&gt;</span>'
-      i++ // skip '>'
+      i++
+
+      // Indentation: +1 for wrapper on open tags; close tags share parent's depth
+      const depth = isClose ? stack.length : stack.length + 1
+      html += '\n' + '  '.repeat(depth)
 
       if (!isClose) {
         const myIdx = elementIndex++
@@ -91,14 +95,14 @@
       }
     }
 
-    // Wrap in <div class="table"> like the original, trim leading newline
+    // Wrap in <div class="table">; html already starts with '\n  <first-tag>'
     const wOpen = '<span class="mw-br">&lt;</span><span class="mw-tag">div</span> <span class="mw-attr">class</span><span class="mw-br">=</span><span class="mw-str">"table"</span><span class="mw-br">&gt;</span>'
-    const wClose = '<span class="mw-br">&lt;/</span><span class="mw-tag">div</span><span class="mw-br">&gt;</span>'
-    const body = html.replace(/^\n/, '').replace(/\s+$/, '')
-    return wOpen + '\n' + body + '\n' + wClose
+    const wClose = '\n<span class="mw-br">&lt;/</span><span class="mw-tag">div</span><span class="mw-br">&gt;</span>'
+    return wOpen + html + wClose
   }
 
   let highlightedMarkup = $derived(buildHighlightedMarkup(markup, selector))
+  let lineCount = $derived(highlightedMarkup.split('\n').length)
 
   let preEl = $state(null)
 
@@ -125,15 +129,23 @@
   }
 </script>
 
-<div class="markup-card">
-  <header class="markup-card__header">
-    <span class="lesson-card__label">🗂 {t.ui.markupLabel}</span>
+<section class="markup-card panel">
+  <header class="markup-card__header panel__head">
+    <span class="label">{t.ui.markupLabel}</span>
+    <span class="panel__file">table.html</span>
   </header>
-  <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <pre
-    class="markup-pre"
-    bind:this={preEl}
-    onmouseover={handleMouseover}
-    onmouseleave={handleMouseleave}
-  >{@html highlightedMarkup}</pre>
-</div>
+  <div class="code">
+    <div class="code__gutter">
+      {#each { length: lineCount } as _, i}<div>{i + 1}</div>{/each}
+    </div>
+    <div class="code__src">
+      <!-- svelte-ignore a11y_no_static_element_interactions -->
+      <pre
+        class="markup-pre"
+        bind:this={preEl}
+        onmouseover={handleMouseover}
+        onmouseleave={handleMouseleave}
+      >{@html highlightedMarkup}</pre>
+    </div>
+  </div>
+</section>

@@ -1,4 +1,6 @@
 <script>
+  import { SERVICE_CLASSES } from '../lib/validateSelector.js'
+
   let { markup, selector, boardEl = $bindable(null), hoveredIndex = -1, onhover } = $props()
 
   let tableEl = $state(null)
@@ -8,9 +10,9 @@
   let tooltipY = $state(0)
   let locallyHovered = $state(false)
 
-  // jQuery's rxhtmlTag: converts <plate/> → <plate></plate>
+  // jQuery's rxhtmlTag: converts <bed/> → <bed></bed>
   // Without this, browsers nest unknown self-closing elements instead of making them siblings,
-  // breaking selectors like `plate + apple` and `:nth-child(3)`.
+  // breaking selectors like `bed + cat` and `:nth-child(3)`.
   const rxhtmlTag = /(<([\w:]+)[^>]*)\/>/gi
   function processMarkup(raw) {
     return raw.replace(rxhtmlTag, (_, front, tag) => `${front}></${tag}>`)
@@ -58,10 +60,14 @@
     }
   })
 
+  // Tooltip shows the element as written in the level markup — without the game's service classes
   function getElementHtml(el) {
     const tag = el.tagName.toLowerCase()
     const attrs = [...el.attributes]
-      .filter(a => a.name !== 'class' || a.value.trim())
+      .map(a => a.name === 'class'
+        ? { name: a.name, value: [...el.classList].filter(c => !SERVICE_CLASSES.includes(c)).join(' ') }
+        : a)
+      .filter(a => a.name !== 'class' || a.value)
       .map(a => a.value ? `${a.name}="${a.value}"` : a.name)
       .join(' ')
     return attrs ? `&lt;${tag} ${attrs}&gt;` : `&lt;${tag}&gt;`

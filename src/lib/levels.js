@@ -3,433 +3,438 @@
 
 export const levels = [
   {
-    selector: 'plate',
+    selector: 'bed',
     syntax: 'A',
     boardMarkup: `
-    <plate/>
-    <plate/>
+    <bed/>
+    <bed/>
+    <box/>
     `,
   },
   {
-    selector: 'bento',
+    selector: 'box',
     syntax: 'A',
     boardMarkup: `
-    <bento/>
-    <plate/>
-    <bento/>
+    <box/>
+    <bed/>
+    <box/>
     `,
   },
   {
-    selector: '#fancy',
+    selector: '#royal',
     syntax: '#id',
     boardMarkup: `
-    <plate id="fancy"/>
-    <plate/>
-    <bento/>
+    <bed id="royal"/>
+    <bed/>
+    <box/>
     `,
   },
   {
-    selector: 'plate apple',
+    selector: 'bed cat',
     syntax: 'A&nbsp;&nbsp;B',
     boardMarkup: `
-    <bento/>
-    <plate>
-      <apple/>
-    </plate>
-    <apple/>
+    <box/>
+    <bed>
+      <cat/>
+    </bed>
+    <cat/>
     `,
   },
   {
-    selector: '#fancy pickle',
+    selector: '#royal fish',
     syntax: '#id&nbsp;&nbsp;A',
     boardMarkup: `
-    <bento>
-    <orange/>
-    </bento>
-    <plate id="fancy">
-      <pickle/>
-    </plate>
-    <plate>
-      <pickle/>
-    </plate>
+    <box>
+    <kitten/>
+    </box>
+    <bed id="royal">
+      <fish/>
+    </bed>
+    <bed>
+      <fish/>
+    </bed>
     `,
   },
   {
-    selector: '.small',
+    selector: '.fat',
     syntax: '.classname',
     boardMarkup: `
-    <apple/>
-    <apple class="small"/>
-    <plate>
-      <apple class="small"/>
-    </plate>
-    <plate/>
+    <cat/>
+    <cat class="fat"/>
+    <bed>
+      <cat class="fat"/>
+    </bed>
+    <bed/>
     `,
   },
   {
-    selector: 'orange.small',
+    selector: 'kitten.fat',
     syntax: 'A.className',
     boardMarkup: `
-    <apple/>
-    <apple class="small"/>
-    <bento>
-      <orange class="small"/>
-    </bento>
-    <plate>
-      <orange/>
-    </plate>
-    <plate>
-      <orange class="small"/>
-    </plate>`,
+    <cat/>
+    <cat class="fat"/>
+    <box>
+      <kitten class="fat"/>
+    </box>
+    <bed>
+      <kitten/>
+    </bed>
+    <bed>
+      <kitten class="fat"/>
+    </bed>`,
   },
   {
-    selector: 'bento orange.small',
-    syntax: 'Put your back into it!',
+    selector: 'box kitten.fat',
+    syntax: 'A B.className',
     boardMarkup: `
-    <bento>
-      <orange/>
-    </bento>
-    <orange class="small"/>
-    <bento>
-      <orange class="small"/>
-    </bento>
-    <bento>
-      <apple class="small"/>
-    </bento>
-    <bento>
-      <orange class="small"/>
-    </bento>
+    <box>
+      <kitten/>
+    </box>
+    <kitten class="fat"/>
+    <box>
+      <kitten class="fat"/>
+    </box>
+    <box>
+      <cat class="fat"/>
+    </box>
+    <box>
+      <kitten class="fat"/>
+    </box>
     `,
   },
   {
-    selector: 'plate,bento',
+    selector: 'bed,box',
     syntax: 'A, B',
     boardMarkup: `
-    <pickle class="small"/>
-    <pickle/>
-    <plate>
-      <pickle/>
-    </plate>
-    <bento>
-      <pickle/>
-    </bento>
-    <plate>
-      <pickle/>
-    </plate>
-    <pickle/>
-    <pickle class="small"/>
+    <fish class="fat"/>
+    <fish/>
+    <bed>
+      <fish/>
+    </bed>
+    <box>
+      <fish/>
+    </box>
+    <bed>
+      <fish/>
+    </bed>
+    <fish/>
+    <fish class="fat"/>
     `,
   },
   {
     selector: '*',
     syntax: '*',
     boardMarkup: `
-    <apple/>
-    <plate>
-      <orange class="small" />
-    </plate>
-    <bento/>
-    <bento>
-      <orange/>
-    </bento>
-    <plate id="fancy"/>
+    <cat/>
+    <bed>
+      <kitten class="fat" />
+    </bed>
+    <box/>
+    <box>
+      <kitten/>
+    </box>
+    <bed id="royal"/>
     `,
   },
   {
-    selector: 'plate *',
+    selector: 'bed *',
     syntax: 'A&nbsp;&nbsp;*',
     boardMarkup: `
-    <plate id="fancy">
-      <orange class="small"/>
-    </plate>
-    <plate>
-      <pickle/>
-    </plate>
-    <apple class="small"/>
-    <plate>
-      <apple/>
-    </plate>`,
+    <bed id="royal">
+      <kitten class="fat"/>
+    </bed>
+    <bed>
+      <fish/>
+    </bed>
+    <cat class="fat"/>
+    <bed>
+      <cat/>
+    </bed>`,
   },
   {
-    selector: 'plate + apple',
+    selector: 'bed + cat',
     syntax: 'A + B',
     boardMarkup: `
-    <bento>
-      <apple class="small"/>
-    </bento>
-    <plate />
-    <apple class="small"/>
-    <plate />
-    <apple/>
-    <apple class="small"/>
-    <apple class="small"/>
+    <box>
+      <cat class="fat"/>
+    </box>
+    <bed />
+    <cat class="fat"/>
+    <bed />
+    <cat/>
+    <cat class="fat"/>
+    <cat class="fat"/>
     `,
   },
   {
-    selector: 'bento ~ pickle',
+    selector: 'box ~ fish',
     syntax: 'A ~ B',
     boardMarkup: `
-    <pickle/>
-    <bento>
-      <orange class="small"/>
-    </bento>
-    <pickle class="small"/>
-    <pickle/>
-    <plate>
-      <pickle/>
-    </plate>
-    <plate>
-      <pickle class="small"/>
-    </plate>
+    <fish/>
+    <box>
+      <kitten class="fat"/>
+    </box>
+    <fish class="fat"/>
+    <cat/>
+    <fish/>
+    <bed>
+      <fish/>
+    </bed>
+    <bed>
+      <fish class="fat"/>
+    </bed>
     `,
   },
   {
-    selector: 'plate > apple',
+    selector: 'bed > cat',
     syntax: 'A > B&nbsp;',
     boardMarkup: `
-    <plate>
-      <bento>
-        <apple/>
-      </bento>
-    </plate>
-    <plate>
-      <apple/>
-    </plate>
-    <plate/>
-    <apple/>
-    <apple class="small"/>
+    <bed>
+      <box>
+        <cat/>
+      </box>
+    </bed>
+    <bed>
+      <cat/>
+    </bed>
+    <bed/>
+    <cat/>
+    <cat class="fat"/>
     `,
   },
   {
-    selector: 'plate :first-child',
+    selector: 'bed :first-child',
     syntax: ':first-child',
     boardMarkup: `
-    <bento/>
-    <plate />
-    <plate>
-      <orange />
-      <orange />
-      <orange />
-    </plate>
-    <pickle class="small" />
+    <box/>
+    <bed />
+    <bed>
+      <kitten />
+      <kitten />
+      <kitten />
+    </bed>
+    <fish class="fat" />
     `,
   },
   {
-    selector: 'plate :only-child',
+    selector: 'bed :only-child',
     syntax: ':only-child',
     boardMarkup: `
-    <plate>
-      <apple/>
-    </plate>
-    <plate>
-      <pickle />
-    </plate>
-    <bento>
-      <pickle />
-    </bento>
-    <plate>
-      <orange class="small"/>
-      <orange/>
-    </plate>
-    <pickle class="small"/>
+    <bed>
+      <cat/>
+    </bed>
+    <bed>
+      <fish />
+    </bed>
+    <box>
+      <fish />
+    </box>
+    <bed>
+      <kitten class="fat"/>
+      <kitten/>
+    </bed>
+    <fish class="fat"/>
     `,
   },
   {
-    selector: '.small:last-child',
+    selector: '.fat:last-child',
     syntax: ':last-child',
     boardMarkup: `
-    <plate id="fancy">
-      <apple class="small"/>
-    </plate>
-    <plate/>
-    <plate>
-      <orange class="small"/>
-      <orange>
-    </plate>
-    <pickle class="small"/>`,
+    <bed id="royal">
+      <cat class="fat"/>
+    </bed>
+    <bed/>
+    <bed>
+      <kitten class="fat"/>
+      <kitten>
+    </bed>
+    <fish class="fat"/>`,
   },
   {
     selector: ':nth-child(3)',
     syntax: ':nth-child(A)',
     boardMarkup: `
-    <plate/>
-    <plate/>
-    <plate/>
-    <plate id="fancy"/>
+    <bed/>
+    <box/>
+    <bed/>
+    <bed id="royal"/>
     `,
   },
   {
-    selector: 'bento:nth-last-child(3)',
+    selector: 'box:nth-last-child(3)',
     syntax: ':nth-last-child(A)',
     boardMarkup: `
-    <plate/>
-    <bento/>
-    <plate>
-      <orange/>
-      <orange/>
-      <orange/>
-    </plate>
-    <bento/>
+    <bed/>
+    <box/>
+    <bed>
+      <kitten/>
+      <kitten/>
+      <kitten/>
+    </bed>
+    <box/>
     `,
   },
   {
-    selector: 'apple:first-of-type',
+    selector: 'cat:first-of-type',
     syntax: ':first-of-type',
     boardMarkup: `
-    <orange class="small"/>
-    <apple/>
-    <apple class="small"/>
-    <apple/>
-    <apple class="small"/>
-    <plate>
-      <orange class="small"/>
-      <orange/>
-    </plate>
+    <kitten class="fat"/>
+    <cat/>
+    <cat class="fat"/>
+    <cat/>
+    <cat class="fat"/>
+    <bed>
+      <kitten class="fat"/>
+      <kitten/>
+    </bed>
     `,
   },
   {
-    selector: 'plate:nth-of-type(even)',
+    selector: 'bed:nth-of-type(even)',
     syntax: ':nth-of-type(A)',
     boardMarkup: `
-    <plate/>
-    <plate/>
-    <plate/>
-    <plate/>
-    <plate id="fancy"/>
-    <plate/>
+    <bed/>
+    <box/>
+    <bed/>
+    <bed/>
+    <bed/>
+    <bed id="royal"/>
+    <bed/>
     `,
   },
   {
-    selector: 'plate:nth-of-type(2n+3)',
+    selector: 'bed:nth-of-type(2n+3)',
     syntax: ':nth-of-type(An+B)',
     boardMarkup: `
-    <plate/>
-    <plate>
-      <pickle class="small" />
-    </plate>
-    <plate>
-      <apple class="small" />
-    </plate>
-    <plate/>
-    <plate>
-      <apple />
-    </plate>
-    <plate/>
+    <bed/>
+    <box/>
+    <bed>
+      <fish class="fat" />
+    </bed>
+    <bed>
+      <cat class="fat" />
+    </bed>
+    <bed/>
+    <bed>
+      <cat />
+    </bed>
+    <bed/>
     `,
   },
   {
-    selector: 'apple:only-of-type',
+    selector: 'cat:only-of-type',
     syntax: ':only-of-type',
     boardMarkup: `
-    <plate id="fancy">
-      <apple class="small" />
-      <apple />
-    </plate>
-    <plate>
-      <apple class="small" />
-    </plate>
-    <plate>
-      <pickle />
-    </plate>
+    <bed id="royal">
+      <cat class="fat" />
+      <cat />
+    </bed>
+    <bed>
+      <cat class="fat" />
+      <fish />
+    </bed>
+    <bed>
+      <fish />
+    </bed>
     `,
   },
   {
-    selector: '.small:last-of-type',
+    selector: '.fat:last-of-type',
     syntax: ':last-of-type',
     boardMarkup: `
-    <orange class="small"/>
-    <orange class="small" />
-    <pickle />
-    <pickle />
-    <apple class="small" />
-    <apple class="small" />
+    <kitten class="fat"/>
+    <kitten class="fat" />
+    <fish />
+    <fish />
+    <cat class="fat" />
+    <cat class="fat" />
     `,
   },
   {
-    selector: 'bento:empty',
+    selector: 'box:empty',
     syntax: ':empty',
     boardMarkup: `
-    <bento/>
-    <bento>
-      <pickle class="small"/>
-    </bento>
-    <plate/>
-    <bento/>`,
+    <box/>
+    <box>
+      <fish class="fat"/>
+    </box>
+    <bed/>
+    <box/>`,
   },
   {
-    selector: 'apple:not(.small)',
+    selector: 'cat:not(.fat)',
     syntax: ':not(X)',
     boardMarkup: `
-    <plate id="fancy">
-      <apple class="small" />
-    </plate>
-    <plate>
-      <apple />
-    </plate>
-    <apple />
-    <plate>
-      <orange class="small" />
-    </plate>
-    <pickle class="small" />
+    <bed id="royal">
+      <cat class="fat" />
+    </bed>
+    <bed>
+      <cat />
+    </bed>
+    <cat />
+    <bed>
+      <kitten class="fat" />
+    </bed>
+    <fish class="fat" />
     `,
   },
   {
     selector: '[for]',
     syntax: '[attribute]',
     boardMarkup: `
-    <bento><apple class="small"/></bento>
-    <apple for="Ethan"/>
-    <plate for="Alice"><pickle/></plate>
-    <bento for="Clara"><orange/></bento>
-    <pickle/>`,
+    <box><cat class="fat"/></box>
+    <fish for="Murka"/>
+    <bed for="Barsik"><fish/></bed>
+    <box for="Simba"><kitten/></box>
+    <fish/>`,
   },
   {
-    selector: 'plate[for]',
+    selector: 'bed[for]',
     syntax: 'A[attribute]',
     boardMarkup: `
-    <plate for="Sarah"><pickle/></plate>
-    <plate for="Luke"><apple/></plate>
-    <plate/>
-    <bento for="Steve"><orange/></bento>
+    <bed for="Luna"><fish/></bed>
+    <bed for="Oscar"><cat/></bed>
+    <bed/>
+    <box for="Felix"><kitten/></box>
     `,
   },
   {
-    selector: '[for=Vitaly]',
+    selector: '[for=Pushok]',
     syntax: '[attribute="value"]',
     boardMarkup: `
-    <apple for="Alexei" />
-    <bento for="Albina"><apple /></bento>
-    <bento for="Vitaly"><orange/></bento>
-    <pickle/>
+    <fish for="Persik" />
+    <box for="Pirozhok"><cat /></box>
+    <box for="Pushok"><kitten/></box>
+    <fish/>
     `,
   },
   {
-    selector: '[for^="Sa"]',
+    selector: '[for^="Mur"]',
     syntax: '[attribute^="value"]',
     boardMarkup: `
-    <plate for="Sam"><pickle/></plate>
-    <bento for="Sarah"><apple class="small"/></bento>
-    <bento for="Mary"><orange/></bento>
+    <bed for="Murzik"><fish/></bed>
+    <box for="Murka"><cat class="fat"/></box>
+    <box for="Tishka"><kitten/></box>
     `,
   },
   {
-    selector: '[for$="ato"]',
+    selector: '[for$="sik"]',
     syntax: '[attribute$="value"]',
     boardMarkup: `
-    <apple class="small"/>
-    <bento for="Hayato"><pickle/></bento>
-    <apple for="Ryota"></apple>
-    <plate for="Minato"><orange/></plate>
-    <pickle class="small"/>
+    <cat class="fat"/>
+    <box for="Barsik"><fish/></box>
+    <fish for="Simba"/>
+    <bed for="Marsik"><kitten/></bed>
+    <fish class="fat"/>
     `,
   },
   {
-    selector: '[for*="obb"]',
+    selector: '[for*="ush"]',
     syntax: '[attribute*="value"]',
     boardMarkup: `
-    <bento for="Robbie"><apple /></bento>
-    <bento for="Timmy"><pickle /></bento>
-    <bento for="Bobby"><orange /></bento>
+    <box for="Pushok"><cat /></box>
+    <box for="Tishka"><fish /></box>
+    <box for="Plyushka"><kitten /></box>
     `,
   },
 ]

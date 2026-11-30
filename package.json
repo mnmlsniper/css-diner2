@@ -8,7 +8,6 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "playwright test",
-    "test:original": "BASE_URL=http://localhost:8080 playwright test",
     "test:update": "playwright test --update-snapshots",
     "serve:original": "serve original -p 8080"
   },
@@ -30,5 +29,8 @@
     "serve": "^14.2.6",
     "svelte": "^5.55.7",
     "vite": "^8.0.13"
+  },
+  "dependencies": {
+    "lucide-svelte": "^1.0.1"
   }
 }

@@ -3,6 +3,7 @@
 </script>
 
 <nav class="right-col">
+  <div class="label">{t.ui.levelsLabel}</div>
   <div class="levels">
     {#each levels as _level, i}
       <!-- svelte-ignore a11y_invalid_attribute -->

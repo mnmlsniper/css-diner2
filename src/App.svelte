@@ -19,24 +19,6 @@
 
   const i18n = { en, ru }
 
-  // ── Theme ──────────────────────────────────────────────────────
-  function getInitialTheme() {
-    const stored = localStorage.getItem('theme')
-    if (stored === 'light' || stored === 'dark') return stored
-    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  }
-
-  let theme = $state(getInitialTheme())
-
-  $effect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    localStorage.setItem('theme', theme)
-  })
-
-  function toggleTheme() {
-    theme = theme === 'dark' ? 'light' : 'dark'
-  }
-
   // ── i18n ───────────────────────────────────────────────────────
   let locale = $state('en')
 
@@ -54,6 +36,7 @@
   let level = $derived(levels[currentLevelIndex])
   let levelText = $derived(t.levels[currentLevelIndex])
   let boardEl = $state(null)
+  let fullness = $derived(Math.round(completedLevels.size / levels.length * 100))
 
   function goToLevel(index) {
     if (index < 0 || index >= levels.length) return
@@ -100,47 +83,63 @@
 </script>
 
 <div class="app">
-  <div class="main-col">
+  <main class="main-col">
 
-    <!-- ① Navigation bar — classes kept exactly as tests expect -->
+    <!-- ① Header: brand + navigation. Nav/level-text classes kept as tests expect -->
     <header class="level-header">
-      <div class="level-nav">
-        <button class="previous" onclick={() => goToLevel(currentLevelIndex - 1)}>&#8592;</button>
-        <span class="level-text">Level {currentLevelIndex + 1} / {levels.length}</span>
-        <button class="next" onclick={() => goToLevel(currentLevelIndex + 1)}>&#8594;</button>
+      <div class="brand">
+        <h1 class="brand__title">mnml<span>.tech</span></h1>
+        <div class="brand__sub"><span class="brand__jp">CSS ねこ食堂</span><span class="label">Selector Diner</span></div>
+        <div class="brand__rule"></div>
       </div>
       <div class="header-actions">
-        <div class="locale-switcher">
-          <button class:active={locale === 'en'} onclick={() => { locale = 'en' }}>EN</button>
-          <button class:active={locale === 'ru'} onclick={() => { locale = 'ru' }}>RU</button>
+        <div class="level-nav">
+          <button class="previous" aria-label="Previous level" onclick={() => goToLevel(currentLevelIndex - 1)}>&#8249;</button>
+          <span class="level-text">{t.ui.levelOf.replace('{n}', currentLevelIndex + 1).replace('{total}', levels.length)}</span>
+          <button class="next" aria-label="Next level" onclick={() => goToLevel(currentLevelIndex + 1)}>&#8250;</button>
         </div>
-        <button
-          class="theme-toggle"
-          onclick={toggleTheme}
-          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-        >{theme === 'dark' ? '☀️' : '🌙'}</button>
+        <div class="locale-switcher">
+          <button class:active={locale === 'en'} onmousedown={(e) => e.preventDefault()} onclick={() => { locale = 'en' }}>EN</button>
+          <button class:active={locale === 'ru'} onmousedown={(e) => e.preventDefault()} onclick={() => { locale = 'ru' }}>RU</button>
+        </div>
         <button class="reset-progress" onclick={handleReset}>{t.ui.resetProgress}</button>
       </div>
     </header>
 
-    <!-- ② Game board + lesson panel, or win screen when game complete -->
+    <!-- ② Task, board and code panels, or win screen when game complete -->
     {#if won && currentLevelIndex === levels.length - 1}
       <div class="table win-screen">
         <p class="win-title">{t.ui.winMessage}</p>
         <p class="win-sub">{t.ui.winSubtext}</p>
       </div>
     {:else}
-      <!-- ② Top row: preview + markup side by side -->
-      <div class="level-top">
-        <div class="preview-card">
-          <GameBoard
-            markup={level.boardMarkup}
-            selector={level.selector}
-            bind:boardEl
-            hoveredIndex={hoveredElementIndex}
-            onhover={(idx) => hoveredElementIndex = idx}
-          />
-        </div>
+      <section class="task">
+        <span class="label">{t.ui.taskLabel}</span>
+        <!-- .order class kept for Playwright test compatibility -->
+        <h2 class="order">{levelText.doThis}</h2>
+      </section>
+
+      <div class="preview-card">
+        <GameBoard
+          markup={level.boardMarkup}
+          selector={level.selector}
+          bind:boardEl
+          hoveredIndex={hoveredElementIndex}
+          onhover={(idx) => hoveredElementIndex = idx}
+        />
+      </div>
+
+      <div class="panels">
+        <Editor
+          placeholder={t.ui.enterSelector}
+          enterLabel={t.ui.enterButton}
+          label={t.ui.editorLabel}
+          comment={t.ui.editorComment}
+          intro={currentLevelIndex === 0 ? t.ui.firstLevelHint : ''}
+          shake={shakeEditor}
+          resetKey={editorResetKey}
+          onsubmit={handleSubmit}
+        />
         <MarkupViewer
           markup={level.boardMarkup}
           selector={level.selector}
@@ -149,58 +148,45 @@
           onhover={(idx) => hoveredElementIndex = idx}
         />
       </div>
-
-      <!-- ③ Lesson panel: single column, top-to-bottom -->
-      <div class="lesson-panel">
-
-        <!-- Theory card -->
-        <section class="lesson-card">
-          <header class="lesson-card__header">
-            <span class="lesson-card__label">📖 {t.ui.theoryLabel}</span>
-            <span class="lesson-card__sep">·</span>
-            <span class="lesson-card__title">{levelText.selectorName}</span>
-          </header>
-          <p class="syntax">{@html level.syntax}</p>
-          {#if levelText.help}
-            <p class="help-text">{@html levelText.help}</p>
-          {/if}
-          {#if levelText.examples?.length}
-            <ul class="examples">
-              {#each levelText.examples as ex}
-                <li>{@html ex}</li>
-              {/each}
-            </ul>
-          {/if}
-        </section>
-
-        <!-- Task card: all inline, wraps on long text -->
-        <section class="lesson-card lesson-card--task">
-          <span class="lesson-card__label">🎯 {t.ui.taskLabel}</span>
-          <span class="lesson-card__sep">·</span>
-          <!-- .order class kept for Playwright test compatibility -->
-          <p class="order">{levelText.doThis}</p>
-        </section>
-
-        <!-- Answer input -->
-        <Editor
-          placeholder={t.ui.enterSelector}
-          enterLabel={t.ui.enterButton}
-          shake={shakeEditor}
-          resetKey={editorResetKey}
-          onsubmit={handleSubmit}
-        />
-
-      </div>
     {/if}
 
-  </div>
+  </main>
 
-  <!-- Narrow level strip — required for navigation/persistence tests -->
-  <LevelSidebar
-    {levels}
-    {currentLevelIndex}
-    {completedLevels}
-    {t}
-    onselect={goToLevel}
-  />
+  <aside class="side">
+    <!-- Progress as a "fullness" gauge: the cat gets rounder as you go -->
+    <section>
+      <div class="label">{t.ui.progressLabel}</div>
+      <div class="gauge"><span class="gauge__fill" style="width:{fullness}%"></span></div>
+      <div class="gauge__row"><span>{fullness}%</span><span>{completedLevels.size} / {levels.length}</span></div>
+      <div class="mini-cats" aria-hidden="true">
+        <i class="mini-cat mini-cat--s"></i><span>→</span><i class="mini-cat mini-cat--m"></i><span>→</span><i class="mini-cat mini-cat--l"></i>
+      </div>
+    </section>
+
+    <!-- Level grid — required for navigation/persistence tests -->
+    <LevelSidebar
+      {levels}
+      {currentLevelIndex}
+      {completedLevels}
+      {t}
+      onselect={goToLevel}
+    />
+
+    <!-- Theory card -->
+    <section class="lesson-card">
+      <span class="lesson-card__label">{t.ui.theoryLabel}</span>
+      <span class="lesson-card__title">{levelText.selectorName}</span>
+      <p class="syntax">{@html level.syntax}</p>
+      {#if levelText.help}
+        <p class="help-text">{@html levelText.help}</p>
+      {/if}
+      {#if levelText.examples?.length}
+        <ul class="examples">
+          {#each levelText.examples as ex}
+            <li>{@html ex}</li>
+          {/each}
+        </ul>
+      {/if}
+    </section>
+  </aside>
 </div>
